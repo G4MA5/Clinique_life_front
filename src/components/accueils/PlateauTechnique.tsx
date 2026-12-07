@@ -5,7 +5,7 @@ import Echographe from "../../assets/plateau/echographe.jpg";
 import RadioPoste from "../../assets/plateau/radio-poste.jpg";
 import RadioPro from "../../assets/plateau/radio-pro.jpg";
 import Negatoscope from "../../assets/plateau/negatoscope.jpg";
-import Chambre from "../../assets/plateau/chambre.jpg";
+import Chambre from "../../assets/plateau/salle-repos.jpeg";
 import NeonatSalle from "../../assets/plateau/neonat-salle.jpg";
 import NeonatEntree from "../../assets/plateau/neonat-entree.jpg";
 
@@ -17,7 +17,7 @@ const tuiles: Tuile[] = [
   { tag: "Radiologie", title: "Poste de radiologie", desc: "Radiographies numériques pour un diagnostic rapide.", image: RadioPoste, span: "", to: "/services/radiologie" },
   { tag: "Radiologie", title: "Manipulatrice en radiologie", desc: "Un personnel qualifié pour réaliser vos examens.", image: RadioPro, span: "", to: "/services/radiologie" },
   { tag: "Radiologie", title: "Lecture des clichés", desc: "Des clichés analysés avec précision.", image: Negatoscope, span: "", to: "/services/radiologie" },
-  { tag: "Hospitalisation", title: "Chambres hospitalières", desc: "Des chambres spacieuses et bien aérées.", image: Chambre, span: "", to: "/services" },
+  { tag: "Hospitalisation", title: "Chambre hospitalière", desc: "Des chambres spacieuses et bien aérées.", image: Chambre, span: "", to: "/services" },
   { tag: "Néonatologie", title: "Salle néonatale", desc: "Un espace lumineux pour les soins des nouveau-nés.", image: NeonatSalle, span: "md:col-span-2", to: "/services" },
   { tag: "Néonatologie", title: "Entrée du service de néonatologie", desc: "Un service dédié aux tout-petits.", image: NeonatEntree, span: "", to: "/services" },
 ];

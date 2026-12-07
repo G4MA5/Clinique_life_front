@@ -90,7 +90,7 @@ const Paiements: React.FC = () => {
                 </div>
                 <div className="-mt-10 mx-4 rounded-2xl bg-white p-4 shadow-md">
                   <p className="text-xs text-gray-400 flex items-center gap-1"><Receipt size={12} /> Facture consultation</p>
-                  <p className="mt-1 text-2xl font-bold">25 000 FCFA</p>
+                  <p className="mt-1 text-sm font-semibold text-gray-800">Règlement sécurisé</p>
                   <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[linear-gradient(135deg,#155DFC_0%,#00BBA7_100%)] px-3 py-1 text-xs font-semibold text-white">
                     Payer maintenant <ArrowRight size={12} />
                   </span>
@@ -118,7 +118,7 @@ const Paiements: React.FC = () => {
                 </span>
                 <div>
                   <p className="text-sm font-bold">Paiement réussi</p>
-                  <p className="text-xs text-gray-500">25 000 FCFA · Mobile money</p>
+                  <p className="text-xs text-gray-500">Mobile money · Confirmé</p>
                 </div>
               </div>
               <div className="mt-3 h-1.5 rounded-full bg-gray-100 overflow-hidden">

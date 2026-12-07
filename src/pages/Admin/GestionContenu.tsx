@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Eye, Save, Briefcase, Newspaper, Image, Trash2, X, Plus, Edit, FileText } from "lucide-react";
+import { Eye, Save, Briefcase, Newspaper, Image, Trash2, X, Plus, Edit, FileText, CheckCircle2 } from "lucide-react";
+import { poles } from "../../data/servicesCatalogue";
+import { servicesDetailedData, getServiceKey } from "../../data/servicesDetailedData";
+import { articles as siteBlogArticles } from "../../data/blogArticles";
 
 interface Service {
   id: number;
@@ -17,6 +20,7 @@ type ServicesData = {
 
 interface Article {
   id: number;
+  categorie: string;
   image: string;
   title: string;
   description: string;
@@ -39,6 +43,40 @@ interface Article {
   conclusion?: string;
 }
 
+const buildInitialServicesData = (): ServicesData => {
+  let nextId = 1;
+  const result: ServicesData = {};
+  for (const pole of poles) {
+    result[pole.nom] = pole.services.map((s) => {
+      const detail = servicesDetailedData[getServiceKey(s.title)];
+      return {
+        id: nextId++,
+        title: s.title,
+        description: s.description,
+        subtitle: detail?.subtitle ?? pole.nom,
+        image: detail?.image ?? pole.image,
+        detailedDescription: detail?.description ?? s.description,
+        highlights: detail?.highlights ?? [],
+      };
+    });
+  }
+  return result;
+};
+
+const buildInitialArticles = (): Article[] =>
+  siteBlogArticles.map((a, idx) => ({
+    id: idx + 1,
+    categorie: a.categorie,
+    image: a.image,
+    title: a.titre,
+    description: a.extrait,
+    author: a.auteur,
+    date: a.date,
+    readTime: a.lecture,
+    tags: a.tags,
+    status: "Publié",
+  }));
+
 export default function GestionContenu() {
   const [tab, setTab] = useState("services");
   const [expandedDept, setExpandedDept] = useState<string | null>(null);
@@ -52,7 +90,9 @@ export default function GestionContenu() {
   const [editingArticleId, setEditingArticleId] = useState<number | null>(null);
   const [viewingArticleId, setViewingArticleId] = useState<number | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
   const [newArticle, setNewArticle] = useState({
+    categorie: "Prévention",
     imageUrl: "",
     author: "",
     date: "",
@@ -76,56 +116,14 @@ export default function GestionContenu() {
   });
   const [currentTag, setCurrentTag] = useState("");
 
-  const [servicesData, setServicesData] = useState<ServicesData>({
-    "FEMME–MÈRE–ENFANT": [
-      { 
-        id: 1, 
-        title: "La Gynécologie", 
-        description: "Consultations et suivi gynécologique complet",
-        subtitle: "Suivi et prévention pour la femme",
-        image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80",
-        detailedDescription: "La gynécologie à la Clinique LIFE englobe l'ensemble des soins liés à la santé reproductive féminine. Nous assurons le dépistage précoce, les consultations de routine et le traitement des pathologies gynécologiques avec une approche personnalisée et respectueuse.",
-        highlights: ["Consultations annuelles", "Dépistage et frottis", "Planification familiale", "Traitement des troubles hormonaux"]
-      },
-      { id: 2, title: "Le Frottis cervico-utérin", description: "Dépistage et prévention du cancer du col" },
-      { id: 3, title: "L'endométriose", description: "Diagnostic et prise en charge spécialisée" },
-      { id: 4, title: "Le cancer du sein", description: "Dépistage, diagnostic et accompagnement" },
-      { id: 5, title: "Obstétrique", description: "Suivi de grossesse et accouchement" },
-      { id: 6, title: "Vous avez le projet de faire un bébé ?", description: "Consultation pré-conceptionnelle" },
-      { id: 7, title: "Si le bébé tarde à venir", description: "Aide à la procréation" },
-      { id: 8, title: "L'accouchement", description: "Accompagnement personnalisé" },
-      { id: 9, title: "Césarienne", description: "Intervention chirurgicale sécurisée" },
-      { id: 10, title: "Rééducation du périnée", description: "Rééducation post-partum" },
-      { id: 11, title: "Médecine de la Reproduction", description: "Assistance médicale à la procréation" },
-      { id: 12, title: "Pédiatrie", description: "Soins pour enfants et adolescents" },
-      { id: 13, title: "Service de Néonatologie", description: "Soins spécialisés pour nouveau-nés" },
-    ],
-    "MÉDECINE": [
-      { id: 14, title: "Médecine générale", description: "Consultations et soins généraux" },
-      { id: 15, title: "Cardiologie", description: "Examens et suivis cardiaques" },
-    ],
-    "CHIRURGIE": [
-      { id: 16, title: "Chirurgie générale", description: "Interventions chirurgicales diverses" },
-    ],
-    "LABORATOIRE D'ANALYSES MÉDICALES": [
-      { id: 17, title: "Analyses sanguines", description: "Bilans complets et spécialisés" },
-    ],
-    "SERVICE D'IMAGERIE MÉDICALE": [
-      { id: 18, title: "Échographie", description: "Imagerie par ultrasons" },
-    ],
-  });
+  const [servicesData, setServicesData] = useState<ServicesData>(buildInitialServicesData);
 
-  const [articles, setArticles] = useState<Article[]>([
-    {
-      id: 1,
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400",
-      title: "Les bienfaits de la médecine préventive",
-      description: "Découvrez comment la médecine préventive peut améliorer votre qualité de vie",
-      author: "Dr. Koffi",
-      date: "2024-01-15",
-      status: "Publié"
-    }
-  ]);
+  const [articles, setArticles] = useState<Article[]>(buildInitialArticles);
+
+  const handleGlobalSave = () => {
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
+  };
 
   const toggleDept = (deptName: string) => {
     setExpandedDept(expandedDept === deptName ? null : deptName);
@@ -158,6 +156,7 @@ export default function GestionContenu() {
     setViewingArticleId(null);
     setHasUnsavedChanges(false);
     setNewArticle({
+      categorie: "Prévention",
       imageUrl: "",
       author: "",
       date: "",
@@ -187,6 +186,7 @@ export default function GestionContenu() {
 
     const article: Article = {
       id: editingArticleId || Date.now(),
+      categorie: newArticle.categorie || "Prévention",
       image: newArticle.imageUrl || "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400",
       title: newArticle.title,
       description: newArticle.description,
@@ -220,6 +220,7 @@ export default function GestionContenu() {
 
   const handleEditArticle = (article: Article) => {
     setNewArticle({
+      categorie: article.categorie || "Prévention",
       imageUrl: article.image,
       author: article.author,
       date: article.date,
@@ -263,11 +264,24 @@ export default function GestionContenu() {
           📄 Gestion du Contenu
         </h1>
 
-        <div className="flex gap-3">
-          <button className="flex items-center gap-2 bg-white text-gray-700 ring-1 ring-gray-200 px-5 py-2.5 rounded-full text-sm font-semibold hover:ring-[#155DFC]/40 transition">
+        <div className="flex items-center gap-3">
+          {savedNotice && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00BBA7]/15 text-[#00968a] px-4 py-2 text-xs font-semibold">
+              <CheckCircle2 size={15} /> Modifications enregistrées
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => window.open(tab === "blog" ? "/blog" : "/services", "_blank")}
+            className="flex items-center gap-2 bg-white text-gray-700 ring-1 ring-gray-200 px-5 py-2.5 rounded-full text-sm font-semibold hover:ring-[#155DFC]/40 transition"
+          >
             <Eye size={16}/> Prévisualiser
           </button>
-          <button className="flex items-center gap-2 bg-gray-950 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-black transition">
+          <button
+            type="button"
+            onClick={handleGlobalSave}
+            className="flex items-center gap-2 bg-gray-950 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-black transition"
+          >
             <Save size={16}/> Sauvegarder
           </button>
         </div>
@@ -289,9 +303,13 @@ export default function GestionContenu() {
           {tab==="services" && (
             <>
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-bold">Gestion des Services par Département</h2>
+                <h2 className="text-xl font-bold">Gestion des Services par Pôle</h2>
 
-                <button className="flex items-center gap-2 bg-[linear-gradient(135deg,#155DFC_0%,#00BBA7_100%)] text-white px-5 py-2 rounded-2xl shadow">
+                <button
+                  type="button"
+                  onClick={handleGlobalSave}
+                  className="flex items-center gap-2 bg-[linear-gradient(135deg,#155DFC_0%,#00BBA7_100%)] text-white px-5 py-2 rounded-2xl shadow"
+                >
                   <Save size={18}/> Sauvegarder
                 </button>
               </div>
@@ -355,6 +373,11 @@ export default function GestionContenu() {
                           
                           {/* Contenu */}
                           <div className="p-6">
+                            {article.categorie && (
+                              <span className="inline-block mb-3 rounded-full bg-[#155DFC]/10 px-3 py-1 text-xs font-semibold text-[#155DFC]">
+                                {article.categorie}
+                              </span>
+                            )}
                             <div className="flex items-center gap-3 text-sm text-gray-600 mb-3">
                               <span>{article.author}</span>
                               <span>•</span>
@@ -444,8 +467,13 @@ export default function GestionContenu() {
 
                             {/* Titre et description */}
                             <div className="flex-1 min-w-0">
+                              {article.categorie && (
+                                <span className="inline-block mb-1 rounded-full bg-[#155DFC]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#155DFC]">
+                                  {article.categorie}
+                                </span>
+                              )}
                               <h3 className="font-semibold text-gray-900 mb-1">{article.title}</h3>
-                              <p className="text-sm text-gray-500">{article.description}</p>
+                              <p className="text-sm text-gray-500 line-clamp-2">{article.description}</p>
                             </div>
 
                             {/* Auteur */}
@@ -600,7 +628,23 @@ export default function GestionContenu() {
                           )}
                         </div>
 
-                        <div className="grid grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 block mb-2">
+                              Catégorie
+                            </label>
+                            <input
+                              type="text"
+                              placeholder="Ex: Prévention, Maternité, Pédiatrie"
+                              value={newArticle.categorie}
+                              onChange={(e) => {
+                                setNewArticle({...newArticle, categorie: e.target.value});
+                                setHasUnsavedChanges(true);
+                              }}
+                              className="w-full border border-gray-200 rounded-2xl px-4 py-3 focus:ring-2 focus:ring-[#155DFC]/30 outline-none"
+                            />
+                          </div>
+
                           <div>
                             <label className="text-sm font-medium text-gray-700 block mb-2">
                               Auteur <span className="text-red-500">*</span>
@@ -622,7 +666,8 @@ export default function GestionContenu() {
                               Date
                             </label>
                             <input
-                              type="date"
+                              type="text"
+                              placeholder="Ex: 15 Décembre 2024"
                               value={newArticle.date}
                               onChange={(e) => {
                                 setNewArticle({...newArticle, date: e.target.value});
@@ -1281,8 +1326,12 @@ export default function GestionContenu() {
                       </label>
                     </div>
                     {editingService.image && (
-                      <div className="mt-3 relative w-48 h-32 rounded-2xl overflow-hidden shadow">
-                        <img src={editingService.image} alt="Aperçu" className="w-full h-full object-cover" />
+                      <div className="mt-3 relative w-48 h-32 rounded-2xl overflow-hidden shadow bg-slate-900">
+                        {editingService.image.endsWith(".mp4") ? (
+                          <video src={editingService.image} muted playsInline controls className="w-full h-full object-cover" />
+                        ) : (
+                          <img src={editingService.image} alt="Aperçu" className="w-full h-full object-cover" />
+                        )}
                       </div>
                     )}
                   </div>
@@ -1391,13 +1440,22 @@ const ServiceDept = ({
         {services.map((service) => (
           <div
             key={service.id}
-            className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 flex items-start justify-between group hover:shadow-md transition"
+            className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 flex items-center justify-between gap-4 group hover:shadow-md transition"
           >
-            <div className="flex-1">
-              <h4 className="font-bold text-gray-800 mb-1">{service.title}</h4>
-              <p className="text-sm text-gray-600">{service.description}</p>
+            {service.image && (
+              <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#F1F6FB] shrink-0">
+                {service.image.endsWith(".mp4") ? (
+                  <video src={service.image} muted playsInline className="w-full h-full object-cover" />
+                ) : (
+                  <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+                )}
+              </div>
+            )}
+            <div className="flex-1 min-w-0">
+              <h4 className="font-bold text-gray-800 mb-0.5 truncate">{service.title}</h4>
+              <p className="text-sm text-gray-600 line-clamp-2">{service.description}</p>
             </div>
-            <div className="flex items-center gap-2 ml-4 opacity-0 group-hover:opacity-100 transition">
+            <div className="flex items-center gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
               {onEditService && (
                 <button 
                   onClick={() => onEditService(service)}

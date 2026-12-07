@@ -9,7 +9,19 @@ import { initialAdminTeam, AdminTeamMember } from "../../data/teamData";
 
 const Partie4_apropos: React.FC = () => {
   const [selectedMember, setSelectedMember] = useState<AdminTeamMember | null>(null);
-  const team = initialAdminTeam;
+  const [team, setTeam] = useState<AdminTeamMember[]>(initialAdminTeam);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("adminTeam");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) setTeam(parsed);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   // Fermeture avec Échap et blocage du défilement quand la fiche est ouverte
   useEffect(() => {

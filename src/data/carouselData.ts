@@ -49,3 +49,10 @@ export const initialSlides: CarouselSlide[] = [
     description: "Un plateau technique de dernière génération pour des diagnostics précis.",
   },
 ];
+
+/** Liste complète par défaut (images + vidéo du hero) */
+export const defaultCarouselSlides: CarouselSlide[] = [
+  initialSlides[0],
+  videoSlide,
+  ...initialSlides.slice(1),
+];

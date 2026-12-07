@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Siren, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { initialSlides, videoSlide, CarouselSlide } from "../../data/carouselData";
+import { defaultCarouselSlides, videoSlide, CarouselSlide } from "../../data/carouselData";
 
 const features = [
   { title: "Urgences 24h/24", text: "Une équipe mobilisée jour et nuit, 7 jours sur 7." },
@@ -14,26 +14,21 @@ const features = [
 const IMAGE_DURATION = 8000;
 
 const CarouselHero: React.FC = () => {
-  const [slides, setSlides] = useState<CarouselSlide[]>([
-    initialSlides[0],
-    videoSlide,
-    ...initialSlides.slice(1),
-  ]);
+  const [slides, setSlides] = useState<CarouselSlide[]>(defaultCarouselSlides);
   const [index, setIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  // La première slide est l'image "Votre santé, notre engagement", suivie de la vidéo puis des autres visuels
+  // Charge l'ordre personnalisé depuis l'admin (y compris la vidéo du hero)
   useEffect(() => {
     try {
       const saved = localStorage.getItem("carouselSlides");
       if (!saved) return;
-      const images = (JSON.parse(saved) as CarouselSlide[]).filter(
-        (s) => s.isActive !== false && s.type !== "video"
-      );
-      if (images.length) {
-        setSlides([images[0], videoSlide, ...images.slice(1)]);
+      const parsed = (JSON.parse(saved) as CarouselSlide[]).filter((s) => s.isActive !== false);
+      if (parsed.length) {
+        const hasVideo = parsed.some((s) => s.type === "video");
+        setSlides(hasVideo ? parsed : [parsed[0], videoSlide, ...parsed.slice(1)]);
       }
     } catch {
       /* ignore */
