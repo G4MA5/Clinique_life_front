@@ -13,15 +13,14 @@ export type CarouselSlide = {
   isActive?: boolean;
 };
 
-/** Slide vidéo fixe, toujours en première position du hero */
+/** Slide vidéo fixe dans le hero */
 export const videoSlide: CarouselSlide = {
   id: 0,
   type: "video",
-  url: "/videos/hero-radiologie.mp4",
-  title: "Radiologie de pointe.",
-  accent: "Des diagnostics précis.",
+  url: "/videos/neonatologie.mp4",
+  title: "Néonatologie de pointe.",
   description:
-    "Un service d'imagerie moderne et une équipe qualifiée pour des résultats fiables, rapidement.",
+    "Une unité de soins néonataux moderne et une équipe dédiée 24h/24 pour veiller sur chaque nouveau-né.",
 };
 
 export const initialSlides: CarouselSlide[] = [

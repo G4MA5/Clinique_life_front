@@ -7,7 +7,7 @@ import CardiologieImg from "../assets/Cardiologie.jpg";
 import EchographeImg from "../assets/plateau/echographe.jpg";
 import ReanimationImg from "../assets/reanimation.jpeg";
 import HematoImg from "../assets/hemato.jpeg";
-import ColoscopieImg from "../assets/coloscopie.jpeg";
+import ColposcopieImg from "../assets/coloscopie.jpeg";
 
 export interface ServiceDetail {
   title: string;
@@ -46,6 +46,20 @@ export const servicesDetailedData: Record<string, ServiceDetail> = {
     image: MaterniteImg,
     description: "Le pôle de médecine de la reproduction aide les couples rencontrant des difficultés de conception. Grâce à des diagnostics précis et des techniques modernes (PMA, insémination), nous maximisons vos chances de réussite.",
     highlights: ["Bilan de fertilité", "Assistance Médicale à la Procréation", "Suivi endocrinologique", "Conseil génétique"]
+  },
+  "colposcopie": {
+    title: "Colposcopie",
+    subtitle: "Examen gynécologique de précision du col de l'utérus",
+    image: ColposcopieImg,
+    description: "La colposcopie est un examen gynécologique indolore et de haute précision permettant d'observer le col de l'utérus et les parois vaginales à l'aide d'un colposcope optique. Elle est essentielle pour le dépistage précoce, le suivi après un frottis anormal et la prévention des lésions cervicales.",
+    highlights: ["Observation haute précision du col de l'utérus", "Dépistage et prévention des lésions précancéreuses", "Examen rapide, ambulatoire et sans anesthésie", "Équipement vidéo-colposcopique moderne"]
+  },
+  "service-de-colposcopie": {
+    title: "Colposcopie",
+    subtitle: "Examen gynécologique de précision du col de l'utérus",
+    image: ColposcopieImg,
+    description: "La colposcopie est un examen gynécologique indolore et de haute précision permettant d'observer le col de l'utérus et les parois vaginales à l'aide d'un colposcope optique. Elle est essentielle pour le dépistage précoce, le suivi après un frottis anormal et la prévention des lésions cervicales.",
+    highlights: ["Observation haute précision du col de l'utérus", "Dépistage et prévention des lésions précancéreuses", "Examen rapide, ambulatoire et sans anesthésie", "Équipement vidéo-colposcopique moderne"]
   },
   "pediatrie": {
     title: "Pédiatrie",
@@ -118,27 +132,6 @@ export const servicesDetailedData: Record<string, ServiceDetail> = {
     image: HematoImg,
     description: "Le service d'hématologie prend en charge l'ensemble des pathologies du sang, de la moelle osseuse et des ganglions lymphatiques. Nous assurons le diagnostic précis et le suivi thérapeutique des anémies, troubles de la coagulation et hémopathies.",
     highlights: ["Bilan hématologique complet et myélogramme", "Prise en charge des anémies et carences sévères", "Diagnostic et suivi des troubles de l'hémostase", "Traitements ambulatoires et protocoles spécialisés"]
-  },
-  "service-de-coloscopie": {
-    title: "Service de Coloscopie",
-    subtitle: "Exploration endoscopique et dépistage digestif",
-    image: ColoscopieImg,
-    description: "La coloscopie est un examen médical endoscopique de référence permettant de visualiser la paroi interne du côlon et du rectum avec une précision millimétrique. Elle assure le dépistage précoce, la résection préventive de polypes (polypectomie) et le diagnostic des affections digestives sous anesthésie/sédation sécurisée.",
-    highlights: ["Dépistage précoce des polypes et du cancer colorectal", "Examen sous sédation pour un confort absolu sans douleur", "Ablation de polypes en ambulatoire (polypectomie)", "Système vidéo-endoscopique HD de haute précision"]
-  },
-  "coloscopie": {
-    title: "Service de Coloscopie",
-    subtitle: "Exploration endoscopique et dépistage digestif",
-    image: ColoscopieImg,
-    description: "La coloscopie est un examen médical endoscopique de référence permettant de visualiser la paroi interne du côlon et du rectum avec une précision millimétrique. Elle assure le dépistage précoce, la résection préventive de polypes (polypectomie) et le diagnostic des affections digestives sous anesthésie/sédation sécurisée.",
-    highlights: ["Dépistage précoce des polypes et du cancer colorectal", "Examen sous sédation pour un confort absolu sans douleur", "Ablation de polypes en ambulatoire (polypectomie)", "Système vidéo-endoscopique HD de haute précision"]
-  },
-  "service-coloscopie": {
-    title: "Service de Coloscopie",
-    subtitle: "Exploration endoscopique et dépistage digestif",
-    image: ColoscopieImg,
-    description: "La coloscopie est un examen médical endoscopique de référence permettant de visualiser la paroi interne du côlon et du rectum avec une précision millimétrique. Elle assure le dépistage précoce, la résection préventive de polypes (polypectomie) et le diagnostic des affections digestives sous anesthésie/sédation sécurisée.",
-    highlights: ["Dépistage précoce des polypes et du cancer colorectal", "Examen sous sédation pour un confort absolu sans douleur", "Ablation de polypes en ambulatoire (polypectomie)", "Système vidéo-endoscopique HD de haute précision"]
   },
 
   // CHIRURGIE

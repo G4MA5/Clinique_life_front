@@ -3,32 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, ArrowLeft, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { Assurance, initialAssurances } from "../data/assurancesData";
+import { Assurance, loadAssurances } from "../data/assurancesData";
 
 const Assurances: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [partners, setPartners] = useState<Assurance[]>([]);
 
   React.useEffect(() => {
-    try {
-      const saved = localStorage.getItem("assurances");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          if (typeof parsed[0] === 'object' && parsed[0] !== null && 'name' in parsed[0]) {
-            setPartners(parsed);
-            return;
-          } else {
-            // Bad format (e.g. old string array), clear it out
-            localStorage.removeItem("assurances");
-          }
-        }
-      }
-    } catch (e) {
-      console.error("Error loading assurances:", e);
-    }
-
-    setPartners(initialAssurances);
+    setPartners(loadAssurances());
   }, []);
 
   // Filter and Sort partners

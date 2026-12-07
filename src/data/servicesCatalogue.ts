@@ -3,7 +3,6 @@ import type { LucideIcon } from "lucide-react";
 import { Baby, Stethoscope, Scissors, FlaskConical, ScanLine } from "lucide-react";
 import ChirurgieImg from "../assets/Chirurgie.jpg";
 import AnalyseImg from "../assets/Analyse.jpg";
-import ReanimationImg from "../assets/reanimation.jpeg";
 
 export type ServiceItem = { title: string; description: string };
 export type Pole = { id: string; nom: string; accroche: string; icon: LucideIcon; image: string; services: ServiceItem[] };
@@ -20,6 +19,7 @@ export const poles: Pole[] = [
       { title: "Obstétrique", description: "Suivi de grossesse et accouchement" },
       { title: "Rééducation du périnée", description: "Rééducation post-partum" },
       { title: "Médecine de la Reproduction", description: "Assistance médicale à la procréation" },
+      { title: "Colposcopie", description: "Examen gynécologique de précision et dépistage du col de l'utérus" },
       { title: "Pédiatrie", description: "Soins pour enfants et adolescents" },
       { title: "Service de Néonatologie", description: "Soins spécialisés pour nouveau-nés" },
     ],
@@ -29,7 +29,7 @@ export const poles: Pole[] = [
     nom: "Médecine",
     accroche: "Des spécialistes pour diagnostiquer et traiter chaque pathologie.",
     icon: Stethoscope,
-    image: ReanimationImg,
+    image: "/videos/reanimation.mp4",
     services: [
       { title: "Service de Réanimation", description: "Soins intensifs, surveillance continue et réanimation 24h/24" },
       { title: "Service de Médecine Interne", description: "Diagnostic et traitement des pathologies complexes" },
@@ -40,7 +40,6 @@ export const poles: Pole[] = [
       { title: "Service d'Hématologie", description: "Traitement des maladies du sang" },
       { title: "Service d'Oto-Rhino-Laryngologie (ORL)", description: "Spécialiste ORL et troubles auditifs" },
       { title: "Service d'Ophtalmologie", description: "Bilan visuel, dépistage des pathologies oculaires et soins de la vision" },
-      { title: "Service de Coloscopie", description: "Endoscopie digestive, dépistage précoce et ablation de polypes" },
     ],
   },
   {

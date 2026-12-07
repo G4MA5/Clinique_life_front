@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Plus, Search, Edit, Trash2, X, Save, Image as ImageIcon, ShieldCheck } from "lucide-react";
-import { Assurance, initialAssurances } from "../../data/assurancesData";
+import { Assurance, loadAssurances } from "../../data/assurancesData";
 
 export default function GestionAssurances() {
   const [assurances, setAssurances] = useState<Assurance[]>([]);
@@ -13,25 +13,7 @@ export default function GestionAssurances() {
   const [logo, setLogo] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("assurances");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          if (typeof parsed[0] === 'object' && parsed[0] !== null && 'name' in parsed[0]) {
-            setAssurances(parsed);
-            return;
-          } else {
-            // Bad format (e.g. old string array), clear it out
-            localStorage.removeItem("assurances");
-          }
-        }
-      }
-    } catch (e) {
-
-      console.error("Error loading assurances:", e);
-    }
-    setAssurances(initialAssurances);
+    setAssurances(loadAssurances());
   }, []);
 
   const saveToLocalAndState = (newAssurances: Assurance[]) => {

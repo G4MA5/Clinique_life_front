@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Assurance, initialAssurances } from "../../data/assurancesData";
+import { Assurance, loadAssurances } from "../../data/assurancesData";
 
 // Liste des logos qui ont besoin d'être plus grands - We use the name instead of filename now
-const largeLogos = ["GGA", "CIMEF", "CNPS", "SYNACASS", "SEVEN", "MUSATRAP", "Transvie", "Utrep", "Ankara", "Ascoma", "Atlantique"];
+const largeLogos = ["GGA", "CNPS", "SYNACASS", "SEVEN", "MUSATRAP", "Transvie", "Utrep", "Ankara", "Ascoma", "Atlantique"];
 
 const steps = [
   {
@@ -40,25 +40,7 @@ export default function Parcours() {
   const [activeStep, setActiveStep] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("assurances");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          if (typeof parsed[0] === 'object' && parsed[0] !== null && 'name' in parsed[0]) {
-            setPartners(parsed);
-            return;
-          } else {
-            // Bad format (e.g. old string array), clear it out
-            localStorage.removeItem("assurances");
-          }
-        }
-      }
-    } catch (e) {
-
-      console.error("Error loading assurances:", e);
-    }
-    setPartners(initialAssurances);
+    setPartners(loadAssurances());
   }, []);
 
   return (

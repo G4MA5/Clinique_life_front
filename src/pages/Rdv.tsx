@@ -25,6 +25,7 @@ const Rdv: React.FC = () => {
   const services = [
     "Médecine générale",
     "Gynécologie",
+    "Colposcopie",
     "Obstétrique / Pédiatrie",
     "Néonatologie",
     "Chirurgie digestive et générale",
@@ -33,7 +34,6 @@ const Rdv: React.FC = () => {
     "Diabétologie",
     "Endocrinologie",
     "Gastro-entérologie",
-    "Coloscopie",
     "Urologie",
     "Dermatologie",
     "Vénérologie",
